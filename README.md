@@ -87,8 +87,11 @@ alive). Each day is one folder of `.jpg` frames in acquisition order, which is e
 `python -m py_reviewer demo_data\D6_subset` expects. Together they cover the whole range of the
 curve: a crowded plate, a half-depleted plate, and an empty one.
 
-The remaining sixteen dish-days (1762 frames plus the 19 original recordings, 2.12 GB) are
-archived separately as a research dataset; see the data-availability statement in the article.
+The full nineteen dish-days (2054 frames plus the 19 original recordings, 2.12 GB) and the exported
+tables of the automatic run are archived as a research dataset: Zenodo
+[10.5281/zenodo.24684501](https://doi.org/10.5281/zenodo.24684501) (concept DOI
+`10.5281/zenodo.24684500`). The archive is one ZIP per dish-day plus one ZIP with the CSV / SQLite /
+project exports; unzip the days you need into `<root>/<YYYY-MM-DD>/` and open that folder.
 
 
 ## Shipping a source-protected build (optional)
