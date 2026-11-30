@@ -1,0 +1,89 @@
+# ---- Python artefacts -------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.cpython-*.pyc
+.pytest_cache/
+*.egg-info/
+.ipynb_checkpoints/
+
+# ---- Environments -----------------------------------------------------------
+.venv/
+venv/
+.venv_test/
+
+# ---- Build machinery --------------------------------------------------------
+build/
+build_cython/
+dist/
+release/
+_pyi_tmp/
+_pyi_avi/
+_cy_tmp/
+_frozen_src/
+*.spec
+
+# ---- Experiment data: never in the repository -------------------------------
+# raw recordings, extracted frames and review projects live outside the repo
+paper/
+avi_demo_260116_0116/
+results/
+Result_ByFourMethods/
+eval_results/
+ReviewOutput/
+_test_260116_col1/
+reference_data/*.avi
+reference_data/*.mp4
+demo_data/*.avi
+demo_data/*.mp4
+
+# ---- Working scratch at the repository root ---------------------------------
+# every root-level helper that starts with an underscore is a one-off probe,
+# a log, or a screenshot from a review session, not part of the software
+/_*
+*.log
+*.err
+
+# results of individual experiments kept beside the code for reference
+recheck_260116.csv
+review_recheck.csv
+before_after_260116.png
+before_after_reclassify.csv
+before_after_reclassify.png
+flips_260116_check.png
+survival_after_registration.png
+avi_list_260116_0116.csv
+D6_视频清单.csv
+
+# ---- Internal material that must not be published ---------------------------
+docs/softcopyright/
+HANDOFF.md
+DeleteFiles.bat
+docs/softwarex_submission_checklist.md
+docs/softwarex_code_metadata.md
+docs/release_checklist.md
+docs/csharp_port_plan.md
+docs/test_report_*.md
+py_reviewer/screenshot_*.png
+
+# ---- Documentation images: regenerated from the code, kept out of git images
+docs/*.png
+docs/*.jpg
+
+# ---- Editor / IDE -----------------------------------------------------------
+.vs/
+.idea/
+.vscode/
+*.swp
+
+# ---- Runtime output ---------------------------------------------------------
+nematode_review.log
+_run_app.log
+_run_app.out
+*.db
+# --- kept out of the published tree -------------------------------------------
+# the C# / WinForms prototype and the Chinese launcher are local work in progress,
+# not part of the published Windows application
+Model/*.cs
+启动线虫审阅工具.bat
+docs/softcopyright/
+docs/csharp_port_plan.md

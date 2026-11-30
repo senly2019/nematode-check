@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the SoftwareX article and this repository."
+title: "NematodeCheck: interactive desktop review of C. elegans viability in time-lapse plate recordings"
+version: 1.0.2
+license: AGPL-3.0
+license-url: "https://www.gnu.org/licenses/agpl-3.0.txt"
+type: software
+repository-code: "https://github.com/senly2019/nematode-check"
+keywords:
+  - C. elegans
+  - viability
+  - high-content imaging
+  - YOLO
+  - ONNX
+  - PyQt6
+  - human-in-the-loop
+authors:
+  - family-names: Lin
+    given-names: Qizhao
+    email: linqizhao@fjpit.edu.cn
+    affiliation: "School of Internet of Things and Artificial Intelligence, Fujian Polytechnic of Information Technology, Fuzhou 350003, Fujian, China"
+  - family-names: Weng
+    given-names: Jinfang
+    email: wjf@fjpit.edu.cn
+    affiliation: "School of Internet of Things and Artificial Intelligence, Fujian Polytechnic of Information Technology, Fuzhou 350003, Fujian, China"

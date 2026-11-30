@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nematode-viability-review"
+version = "1.0.0"
+description = "Interactive annotation review and viability curation for C. elegans time-lapse recordings"
+readme = "py_reviewer/README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "NematodeCheck authors" }]
+keywords = ["C. elegans", "viability", "YOLO", "ONNX", "annotation review", "PyQt6"]
+dependencies = [
+    "PyQt6>=6.5,<7",
+    "onnxruntime>=1.16",
+    "numpy>=1.24",
+    "opencv-python>=4.8",
+    "Pillow>=9.5",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+nematode-review = "py_reviewer.__main__:main"
+
+[tool.setuptools]
+packages = ["py_reviewer", "py_ablation"]
+
+[tool.setuptools.package-data]
+py_reviewer = ["README.md"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = [
+    "slow: end-to-end test that runs ONNX inference on the bundled demo dataset",
+]

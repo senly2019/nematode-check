@@ -1,0 +1,23 @@
+{
+ "max_frames": 10,
+ "tolerance": 2,
+ "time_budget_seconds": 120,
+ "generated_by": "tools/make_expected.py",
+ "tasks": {
+  "demo_data|2026-07-09|A1": {
+   "frames": 10,
+   "total": 28,
+   "alive": 28,
+   "dead": 0,
+   "base_frame": "20260709_A1_0005_20260709_171857.jpg"
+  },
+  "demo_data|2026-07-09|B1": {
+   "frames": 10,
+   "total": 23,
+   "alive": 23,
+   "dead": 0,
+   "base_frame": "20260709_B1_0040_20260709_171857.jpg"
+  }
+ },
+ "runtime_seconds": 2.41
+}
