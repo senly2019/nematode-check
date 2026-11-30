@@ -174,6 +174,6 @@ a closed product, contact the authors about a separate licence.
 
 ## Citation
 
-See `CITATION.cff`. Qizhao Lin and Jinfang Weng, School of Internet of Things and Artificial
+See `CITATION.cff`. Qizhao Lin and Wenyin Chen, School of Internet of Things and Artificial
 Intelligence, Fujian Polytechnic of Information Technology, Fuzhou 350003, Fujian, China.
 Correspondence: linqizhao@fjpit.edu.cn.
