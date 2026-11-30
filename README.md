@@ -78,6 +78,19 @@ The weights picker lists everything in `Assets/Weights/` and keeps the ones you 
 and the choice is remembered after a restart. Inference runs on CPU through ONNX Runtime — no GPU,
 no network service, no database server.
 
+### The plate used in the article
+
+`demo_data/D6_subset/` holds three of the nineteen dish-days of plate D6 discussed in the
+accompanying SoftwareX article — the first day (`2026-11-04`, 50 frames, 30 animals alive),
+the middle day (`2026-11-16`, 110 frames) and the last day (`2026-11-27`, 154 frames, no animal
+alive). Each day is one folder of `.jpg` frames in acquisition order, which is exactly what
+`python -m py_reviewer demo_data\D6_subset` expects. Together they cover the whole range of the
+curve: a crowded plate, a half-depleted plate, and an empty one.
+
+The remaining sixteen dish-days (1762 frames plus the 19 original recordings, 2.12 GB) are
+archived separately as a research dataset; see the data-availability statement in the article.
+
+
 ## Shipping a source-protected build (optional)
 
 The published package keeps `py_ablation/` as readable Python, because SoftwareX asks a reviewer
