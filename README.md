@@ -97,9 +97,10 @@ project exports; unzip the days you need into `<root>/<YYYY-MM-DD>/` and open th
 
 ## Reproducing the results of the SoftwareX paper
 
-The released version is v1.0.4, archived on Zenodo under the concept DOI
-[10.5281/zenodo.24682374](https://doi.org/10.5281/zenodo.24682374), which resolves to the
-latest archived version. Environment: Python 3.12 on Linux x86-64 or Windows x64, CPU only,
+The released version is v1.0.4, archived at
+[10.5281/zenodo.24705439](https://doi.org/10.5281/zenodo.24705439); the concept DOI
+[10.5281/zenodo.24682374](https://doi.org/10.5281/zenodo.24682374) resolves to the latest
+archived version. Environment: Python 3.12 on Linux x86-64 or Windows x64, CPU only,
 dependencies pinned in `requirements.txt` (PyQt6 6.12.1, ONNX Runtime 1.30.0, NumPy 2.5.3,
 OpenCV 5.1.0.95, Pillow 13.0.0):
 
