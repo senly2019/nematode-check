@@ -1,4 +1,4 @@
-# Runtime dependencies of NematodeCheck (version 1.0.3).
+# Runtime dependencies of NematodeCheck (version 1.0.4).
 # Install with:  python -m pip install -r requirements.txt
 # The versions below are the ones used for the evaluation reported in the paper;
 # requirements-lock.txt carries the same pins plus the test runner.

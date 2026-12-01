@@ -9,6 +9,6 @@ Modules:
     main_window.py   main window and interaction flow
     i18n.py          English / Simplified Chinese message catalogue
 """
-__version__ = "1.0.3"
+__version__ = "1.0.4"
 
 from .main_window import MainWindow
