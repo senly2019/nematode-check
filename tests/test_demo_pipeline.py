@@ -43,6 +43,7 @@ def test_demo_pipeline(demo_root):
 
     tasks = scan_folder(demo_root, max_frames=expected["max_frames"])
     assert tasks, "demo_data produced no tasks"
+    checked = 0
     t0 = time.time()
     for task in tasks:
         det = engine.detect_task(task, params)
@@ -55,7 +56,11 @@ def test_demo_pipeline(demo_root):
         dead = sum(1 for r in results if r["alive"] is False)
         key = f"{task.bn}|{task.date}|{task.pn}"
         want = expected["tasks"].get(key)
-        assert want is not None, f"unexpected task {key}"
+        if want is None:
+            # demo_data also holds the D6 three-day subset; the expectation file was
+            # recorded on the 2026-07-09 batch only, so those plate-days are not checked
+            continue
+        checked += 1
         assert abs(len(task.boxes) - want["total"]) <= expected["tolerance"], \
             f"{key}: detected {len(task.boxes)} boxes, expected {want['total']}"
         assert abs(alive - want["alive"]) <= expected["tolerance"], \
@@ -64,5 +69,6 @@ def test_demo_pipeline(demo_root):
             f"{key}: {dead} dead, expected {want['dead']}"
         assert alive + dead >= len(task.boxes) - expected["tolerance"], \
             f"{key}: too many animals without a verdict"
+    assert checked == len(expected["tasks"]), "the expectation file describes plate-days the scan did not return"
     assert time.time() - t0 < expected["time_budget_seconds"]
 
