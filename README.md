@@ -14,8 +14,9 @@ be wrong on ambiguous animals, the tool puts the operator in the loop:
 are slower than 2 on the same disk — about 40 MB of memory per
    worker), and can be cancelled;
 3. stage 2 is the operator's — set each plate's initial count, delete false boxes, draw missed
-   animals, split boxes holding several touching worms; every edit re-runs the classifier
-   automatically (about half a second after the last change), so the numbers are always current;
+   animals, split boxes holding several touching worms; a verdict is re-run about half a second
+   after the last change only when "Judge immediately after an edit" is enabled (off by
+   default), otherwise press "Re-classify now" when the edits are done;
 4. play the raw frame sequence to double-check movement, override any verdict by hand, and
    export CSV, label files, annotated images, two YOLO datasets (`yolo_dataset/elegans`: one class,
    id 0, for detection; `yolo_dataset/viability`: class 0 live / 1 dead, for classification) and a
@@ -67,7 +68,7 @@ the recordings, so the review flow works unchanged.
 ```bat
 pip install -r requirements-lock.txt
 run_reviewer.bat                       :: or: python -m py_reviewer demo_data
-python -m pytest -q                    :: 135 tests, ~3 s, no window
+python -m pytest -q                    :: 298 tests, ~3 s, no window
 ```
 
 `demo_data/` contains two dish-days (A1, B1) of the original recording, so the first launch
@@ -93,6 +94,53 @@ tables of the automatic run are archived as a research dataset: Zenodo
 `10.5281/zenodo.24684500`). The archive is one ZIP per dish-day plus one ZIP with the CSV / SQLite /
 project exports; unzip the days you need into `<root>/<YYYY-MM-DD>/` and open that folder.
 
+
+## Reproducing the results of the SoftwareX paper
+
+The released version is v1.0.3, archived at
+[10.5281/zenodo.24684061](https://doi.org/10.5281/zenodo.24684061) (concept DOI
+`10.5281/zenodo.24682374`). Environment: Python 3.12 on Linux x86-64 or Windows x64, CPU only,
+dependencies pinned in `requirements.txt` (PyQt6 6.12.1, ONNX Runtime 1.30.0, NumPy 2.5.3,
+OpenCV 5.1.0.95, Pillow 13.0.0):
+
+```bat
+python -m pip install -r requirements.txt
+```
+
+Two detection weights ship in `Assets/Weights/`; the pipeline selects one by name (`--model`),
+and the default is `best.onnx`.
+
+The application is a Qt desktop tool, so the reported run is driven headlessly. `run_capsule.py`
+uses the same engine, scans a dataset root, detects and classifies every plate-day and writes the
+summary table:
+
+```bat
+python run_capsule.py --root demo_data/D6_subset --max-frames 101 --out capsule_output
+type capsule_output\per_plate_day.csv
+```
+
+`QT_QPA_PLATFORM=offscreen` is set by the script itself, so no display is required. Verified
+output on the three-day subset (CPU, about 50 s):
+
+```
+[1/3] D6 2026-11-04: 33 boxes, live 29, dead 4, frames 50
+[2/3] D6 2026-11-16: 22 boxes, live 8, dead 14, frames 101
+[3/3] D6 2026-11-27: 19 boxes, live 0, dead 19, frames 101
+```
+
+The numbers of Table 2 and Fig. 2 come from the nineteen plate-days of plate D6; the subset covers
+the first, the middle and the last of them, so `--max-frames 101` reproduces the detection and
+scoring of those three days, and the remaining sixteen days are in the Zenodo dataset
+(`D6_review_outputs.zip` holds their exported tables). The per-plate-day CSV carries the measured
+live count (`Alive`), the corrected count used for the curve (`AliveCorrected`) and the reason for
+each correction (`CorrectionMethod`).
+
+The test suite runs in the same environment:
+
+```bat
+python -m pip install -r requirements-lock.txt
+python -m pytest tests -q
+```
 
 ## Shipping a source-protected build (optional)
 
@@ -129,7 +177,7 @@ tests/              pytest suite + expected output of the demo run
 demo_data/          two dish-days for installation checks
 reference_data/     reference annotations and the annotation protocol (see its README)
 docs/               evaluation guide, SoftwareX code metadata, release checklist
-Assets/Weights/     ONNX detector weights (best11.onnx default, best.onnx larger alternative)
+Assets/Weights/     ONNX detector weights; the article's D6 example uses y11n-e10.onnx
 ```
 
 ## Documentation
@@ -192,4 +240,4 @@ a closed product, contact the authors about a separate licence.
 
 See `CITATION.cff`. Qizhao Lin and Wenyin Chen, School of Internet of Things and Artificial
 Intelligence, Fujian Polytechnic of Information Technology, Fuzhou 350003, Fujian, China.
-Correspondence: linqizhao@fjpit.edu.cn.
+Correspondence: Wenyin Chen, 1092947606@qq.com.
