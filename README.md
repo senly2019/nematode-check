@@ -177,7 +177,7 @@ tests/              pytest suite + expected output of the demo run
 demo_data/          two dish-days for installation checks
 reference_data/     reference annotations and the annotation protocol (see its README)
 docs/               evaluation guide, SoftwareX code metadata, release checklist
-Assets/Weights/     ONNX detector weights; the article's D6 example uses y11n-e10.onnx
+Assets/Weights/     ONNX detector weights; the article's D6 example uses best.onnx
 ```
 
 ## Documentation
